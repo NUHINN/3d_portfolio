@@ -23,11 +23,11 @@ export const profile = {
   career: [
  
     {
-      role: "Smart Lecture Correction Expert",
-      company: "Bacbon Limited",
-      period: "05/2024–05/2025",
+      role: "Front-end AI Engineer Intern",
+      company: "FlyRank AI North America (Remote)",
+      period: "06/2026–07/2026",
       description:
-        "Reviewed and corrected academic lecture content with accuracy and consistency. Completed assigned tasks within deadlines while maintaining quality standards. Applied analytical thinking and quality assurance practices to identify and resolve content issues.",
+        "Developed and enhanced AI-powered frontend features with modern web technologies, creating responsive, user-friendly interfaces. Collaborated with cross-functional teams to integrate AI functionality, optimize application performance, and deliver high-quality solutions.",
     },
     {
       role: "Director — Creative Department",
