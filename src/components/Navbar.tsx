@@ -5,56 +5,41 @@ import { gsap } from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { profile } from "../data/profile";
 import "./styles/Navbar.css";
-import { useLoading } from "../context/LoadingProvider";
 
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
 export let smoother: ScrollSmoother;
 
 const Navbar = () => {
-  const { isLoading } = useLoading();
   useEffect(() => {
-    const media = gsap.matchMedia();
-    media.add(
-      { desktop: "(min-width: 1025px)", mobile: "(max-width: 1024px)" },
-      (context) => {
-        const desktop = context.conditions?.desktop;
-        const instance = ScrollSmoother.create({
-          wrapper: "#smooth-wrapper",
-          content: "#smooth-content",
-          smooth: desktop ? 1.7 : 0,
-          smoothTouch: 0,
-          speed: desktop ? 1.7 : 1,
-          effects: true,
-          autoResize: true,
-          ignoreMobileResize: true,
-        });
-        smoother = instance;
-        return () => instance.kill();
-      }
-    );
+    smoother = ScrollSmoother.create({
+      wrapper: "#smooth-wrapper",
+      content: "#smooth-content",
+      smooth: 1.7,
+      speed: 1.7,
+      effects: true,
+      autoResize: true,
+      ignoreMobileResize: true,
+    });
 
-    const links = document.querySelectorAll<HTMLAnchorElement>(".header ul a");
-    const navigate = (e: Event) => {
-      e.preventDefault();
-      const element = e.currentTarget as HTMLAnchorElement;
-      const section = element.getAttribute("data-href");
-      if (section) {
-        if (window.innerWidth <= 1024) {
-          document.querySelector(section)?.scrollIntoView({ behavior: "smooth" });
-        } else {
-          smoother.scrollTo(section, true, "top 80px");
+    smoother.scrollTop(0);
+    smoother.paused(true);
+
+    let links = document.querySelectorAll(".header ul a");
+    links.forEach((elem) => {
+      let element = elem as HTMLAnchorElement;
+      element.addEventListener("click", (e) => {
+        if (window.innerWidth > 1024) {
+          e.preventDefault();
+          let elem = e.currentTarget as HTMLAnchorElement;
+          let section = elem.getAttribute("data-href");
+          smoother.scrollTo(section, true, "top top");
         }
-      }
-    };
-    links.forEach((element) => element.addEventListener("click", navigate));
-    return () => {
-      links.forEach((element) => element.removeEventListener("click", navigate));
-      media.revert();
-    };
+      });
+    });
+    window.addEventListener("resize", () => {
+      ScrollSmoother.refresh(true);
+    });
   }, []);
-  useEffect(() => {
-    smoother?.paused(isLoading);
-  }, [isLoading]);
   return (
     <>
       <div className="header">
